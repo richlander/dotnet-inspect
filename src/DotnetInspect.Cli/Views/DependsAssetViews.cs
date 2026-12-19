@@ -228,6 +228,7 @@ public sealed class DependsAssetMarkdownView
             DependencyHierarchy = view.DependencyHierarchy,
             Roots = view.Roots,
             Dependencies = view.Dependencies,
+            Licenses = view.Licenses,
             Pruning = view.PruningRows,
             LatestVersions = view.LatestVersions,
             RestoredEdges = view.RestoredEdges,
@@ -254,6 +255,9 @@ public sealed class DependsAssetMarkdownView
 
     [MarkoutSection(Name = DependsAssetSections.Dependencies)]
     public List<DependsDependencyView>? Dependencies { get; init; }
+
+    [MarkoutSection(Name = DependsAssetSections.Licenses)]
+    public List<DependsLicenseView>? Licenses { get; init; }
 
     [MarkoutSection(Name = DependsAssetSections.Pruning)]
     public List<DependsPruningView>? Pruning { get; init; }

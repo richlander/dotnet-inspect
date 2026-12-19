@@ -168,6 +168,44 @@ public partial class DependsAssetCommandTests
                 StringComparison.OrdinalIgnoreCase));
     }
 
+    [Theory]
+    [InlineData("Licenses")]
+    [InlineData("Dependency Hierarchy,Licenses")]
+    public async Task DirectNuspecLicenses_RendersInDefaultMarkdown(
+        string sections)
+    {
+        string source = CreateTemporaryDirectory();
+        WriteLocalSourcePackage(
+            source,
+            "Contoso.Licensed",
+            "1.0.0",
+            "",
+            """<license type="expression">MIT</license>""");
+        string root = WriteTemporaryFile(
+            "root.nuspec",
+            Manifest(
+                "Contoso.Root",
+                "1.0.0",
+                Dependency("Contoso.Licensed", "[1.0.0]")));
+
+        (int exitCode, string output, string error) = await RunCapturedAsync(
+        [
+            "depends",
+            "--nuspec",
+            root,
+            "--source",
+            source,
+            "-S",
+            sections,
+        ]);
+
+        Assert.Equal(0, exitCode);
+        Assert.Empty(error);
+        Assert.Contains("## Licenses", output, StringComparison.Ordinal);
+        Assert.Contains("contoso.licensed", output, StringComparison.Ordinal);
+        Assert.Contains("MIT", output, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task DirectNuspecLicenses_DepthBoundedDiscoveryIsComplete()
     {
