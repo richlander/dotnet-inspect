@@ -31,21 +31,21 @@
     "analyze:generated": "npm run lint:generated && knip"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.6",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "@types/prismjs": "^1.26.6",
-    "html-validate": "^11.21.1",
-    "knip": "^6.45.1",
-    "oxc-parser": "^0.158.0",
-    "oxlint": "^1.93.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "html-validate": "^11.29.0",
+    "knip": "^6.56.2",
+    "oxc-parser": "^0.163.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
     "type-fest": "5.10.0",
-    "typescript": "7.0.2",
-    "vite": "^8.3.8"
+    "typescript": "7.1.2",
+    "vite": "^8.4.4"
   },
   "dependencies": {
-    "dompurify": "3.4.17",
-    "marked": "18.2.0",
+    "dompurify": "3.5.1",
+    "marked": "18.4.2",
     "mermaid": "12.3.0",
     "prismjs": "1.30.0"
   },
